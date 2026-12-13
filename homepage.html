@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    />
+    <link href="style.css" rel="stylesheet" />
+    <script src="script.js" defer></script>
+    <title>Khoa Vu | Portfolio</title>
+  </head>
+
+  <body>
+    <div class="layout">
+      <div class="activity-bar">
+        <!-- Explorer button -->
+        <button
+          type="button"
+          id="explorer-toggle"
+          class="collapse-button"
+          aria-label="Toggle explorer"
+          title="Explorer"
+        >
+          <i class="bi bi-file-earmark-text"></i>
+        </button>
+
+        <!-- Theme button -->
+        <button
+          type="button"
+          id="theme-toggle"
+          class="collapse-button"
+          aria-label="Toggle theme"
+          title="Themes"
+        >
+          <i class="bi bi-palette"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar sidebar-hidden">
+        <div class="panel panel-hidden" id="panel-explorer">
+          <div class="sidebar-header">
+            <p class="sidebar-title">EXPLORER</p>
+          </div>
+          <ul class="file-tree">
+            <li><a href="homepage.html">home.html</a></li>
+            <li><a href="about.html">about.html</a></li>
+            <li>
+              <button class="folder" id="projects-folder">▾ projects/</button>
+
+              <ul id="project-list">
+                <li><a href="projects/project-one.html">project-one.md</a></li>
+                <li><a href="projects/project-two.html">project-two.md</a></li>
+              </ul>
+            </li>
+            <li><a href="contact.html">contact.json</a></li>
+          </ul>
+        </div>
+        <div class="panel panel-hidden" id="panel-theme">
+          <div class="sidebar-header">
+            <p class="sidebar-title">THEMES</p>
+          </div>
+          <button class="theme-button" id="light-navy">Light:navy</button>
+          <button class="theme-button" id="light-lavender">
+            Light:lavender
+          </button>
+          <button class="theme-button" id="dark-blue">Dark:blue</button>
+          <button class="theme-button" id="dark-charcoal">Dark:charcoal</button>
+        </div>
+      </nav>
+      <main class="content">
+        <div class="tab-bar">
+          <div class="tab"><span class="tab-icon">&lt;&gt;</span> home.md</div>
+        </div>
+        <div class="editor">
+          <section id="introduction">
+            <h1>Khoa Vu</h1>
+            <p class="tagline">
+              CS graduate exploring data science and optimization.
+            </p>
+            <p>
+              I studied computer science at Kennesaw State University, with a
+              concentration in data science. Since graduating, I've been
+              strengthening my fundamentals and diving into linear programming
+              and graph theory.
+            </p>
+          </section>
+          <section id="homepage-content">
+            <h2>Projects</h2>
+            <table id="project-table">
+              <thead>
+                <tr>
+                  <th>Project</th>
+                  <th>Language</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><a href="projects/project-one.html">project-one</a></td>
+                  <td>Python</td>
+                  <td>Description1</td>
+                </tr>
+                <tr>
+                  <td><a href="projects/project-two.html">project-two</a></td>
+                  <td>Python</td>
+                  <td>Description2</td>
+                </tr>
+              </tbody>
+            </table>
+            <h2>Contact</h2>
+            <a href="contact.html">contacts.json</a>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
