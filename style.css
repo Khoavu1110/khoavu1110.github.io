@@ -1,0 +1,29 @@
+/* Reset box and margin */
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+:root {
+  --bg: #f5f2ec;
+  --text: #1b2a41;
+  --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, Menlo, Consolas, monospace;
+  --accent-text: #2e6f9e;
+  --accent: #7fb3d5;
+  --accent-soft: #dcebf5;
+  --gold: #c9a227;
+  --text-muted: #4a5a70;
+  --space-xs: 0.5rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: 4rem;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
