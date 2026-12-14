@@ -71,3 +71,23 @@ header {
   content: "·";
   margin-right: var(--space-xs);
 }
+
+.bell-curve {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: var(--space-m);
+  fill: var(--accent-soft);
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+/* Desktop layout */
+@media (min-width: 48rem) {
+  header {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    align-items: end;
+    gap: var(--space-m);
+  }
+}
