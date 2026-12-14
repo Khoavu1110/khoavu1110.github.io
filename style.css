@@ -46,3 +46,28 @@ header {
   font-weight: 700;
   line-height: 1.1;
 }
+
+#role-tag {
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  background-color: var(--accent-soft);
+  padding: 0.25em 0.75em;
+  border-radius: 4px;
+  display: inline-block;
+  margin-top: var(--space-s);
+}
+
+#skills-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-top: var(--space-m);
+  color: var(--text-muted);
+}
+
+#skills-list li + li::before {
+  content: "·";
+  margin-right: var(--space-xs);
+}
