@@ -29,7 +29,7 @@ body {
 }
 
 header {
-  max-width: 60rem;
+  max-width: 72rem;
   margin-inline: auto;
   padding: var(--space-l) var(--space-m);
 }
@@ -72,22 +72,38 @@ header {
   margin-right: var(--space-xs);
 }
 
-.bell-curve {
+.walk {
+  fill: none;
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+
+.walks {
   display: block;
   width: 100%;
-  height: auto;
-  margin-top: var(--space-m);
-  fill: var(--accent-soft);
+  height: 10rem;
+}
+
+.walk-1 {
   stroke: var(--accent);
-  stroke-width: 2;
+}
+.walk-2 {
+  stroke: var(--accent-text);
+}
+.walk-3 {
+  stroke: var(--gold);
 }
 
 /* Desktop layout */
 @media (min-width: 48rem) {
   header {
     display: grid;
-    grid-template-columns: 3fr 2fr;
+    grid-template-columns: 1fr 1fr;
     align-items: end;
     gap: var(--space-m);
+  }
+
+  .walks {
+    height: 24rem;
   }
 }
