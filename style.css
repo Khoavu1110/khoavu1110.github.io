@@ -144,7 +144,7 @@ header {
   color: var(--text);
 }
 
-#header-profile-links .resume-button {
+#header-profile-links .icon-button {
   background-color: var(--accent-text);
   line-height: 1;
   color: white;
@@ -155,7 +155,7 @@ header {
   align-items: center;
 }
 
-#header-profile-links .resume-button:hover {
+#header-profile-links .icon-button:hover {
   color: white;
   background-color: var(--text);
 }
