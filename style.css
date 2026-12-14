@@ -119,3 +119,43 @@ header {
     align-self: center;
   }
 }
+
+#introduction {
+  margin-top: var(--space-s);
+  max-width: 60ch;
+}
+
+#header-profile-links {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+  margin-top: var(--space-m);
+}
+
+#header-profile-links a {
+  color: var(--accent-text);
+  font-size: 2rem;
+  text-decoration: none;
+}
+
+#header-profile-links a:hover {
+  color: var(--text);
+}
+
+#header-profile-links .resume-button {
+  background-color: var(--accent-text);
+  line-height: 1;
+  color: white;
+  font-size: 1.5rem;
+  padding: 0.25rem;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+}
+
+#header-profile-links .resume-button:hover {
+  color: white;
+  background-color: var(--text);
+}
