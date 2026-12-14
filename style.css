@@ -13,6 +13,7 @@
   --accent: #7fb3d5;
   --accent-soft: #dcebf5;
   --gold: #c9a227;
+  --terracotta: #c0634a;
   --text-muted: #4a5a70;
   --space-xs: 0.5rem;
   --space-s: 1rem;
@@ -72,26 +73,38 @@ header {
   margin-right: var(--space-xs);
 }
 
-.walk {
-  fill: none;
-  stroke-width: 4;
-  stroke-linejoin: round;
-}
-
 .walks {
   display: block;
   width: 100%;
-  height: 10rem;
+  height: auto; /* height follows the 600 x 300 viewBox, so nothing is stretched */
+}
+
+.walk {
+  fill: none;
+  stroke-width: 5;
+  stroke-linejoin: round;
 }
 
 .walk-1 {
-  stroke: var(--accent);
-}
-.walk-2 {
   stroke: var(--accent-text);
 }
+.walk-2 {
+  stroke: var(--terracotta);
+}
+
 .walk-3 {
   stroke: var(--gold);
+}
+
+/* The dot on each data point; same colour as its line */
+.dot-1 {
+  fill: var(--accent-text);
+}
+.dot-2 {
+  fill: var(--terracotta);
+}
+.dot-3 {
+  fill: var(--gold);
 }
 
 /* Desktop layout */
@@ -102,8 +115,7 @@ header {
     align-items: end;
     gap: var(--space-m);
   }
-
   .walks {
-    height: 24rem;
+    align-self: center;
   }
 }
