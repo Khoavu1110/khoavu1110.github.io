@@ -78,18 +78,25 @@
           </li>
         </ul>
       </div>
-      <svg class="walks" viewBox="0 0 600 300" aria-hidden="true">
-        <path class="walk walk-1" />
-        <path class="walk walk-2" />
-        <path class="walk walk-3" />
-      </svg>
+      <figure>
+        <ul class="legend">
+          <li class="legend-time-series">Time series</li>
+          <li class="legend-seasonal">Seasonal</li>
+          <li class="legend-training-loss">Training loss</li>
+        </ul>
+        <svg class="walks" viewBox="0 0 600 300" aria-hidden="true">
+          <path class="walk walk-1" />
+          <path class="walk walk-2" />
+          <path class="walk walk-3" />
+        </svg>
+      </figure>
     </header>
 
     <main>
       <section id="projects">
         <h2 class="section-title">Projects</h2>
         <div class="card-grid">
-          <article class="card">
+          <article class="card" id="project1">
             <div class="project-header">
               <h3 class="project-title">Project title</h3>
               <a
@@ -115,7 +122,7 @@
               <li>skill3</li>
             </ul>
           </article>
-          <article class="card">
+          <article class="card" id="project2">
             <div class="project-header">
               <h3 class="project-title">Project title</h3>
               <a
@@ -142,7 +149,7 @@
               <li>skill3</li>
             </ul>
           </article>
-          <article class="card">
+          <article class="card" id="project3">
             <div class="project-header">
               <h3 class="project-title">Project title</h3>
               <a
