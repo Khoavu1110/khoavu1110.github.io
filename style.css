@@ -5,16 +5,28 @@
 }
 
 :root {
-  --bg: #f5f2ec;
+  /* colors: text */
   --text: #1b2a41;
-  --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: ui-monospace, Menlo, Consolas, monospace;
+  --text-muted: #4a5a70;
   --accent-text: #2e6f9e;
+
+  /* colors: page and decoration */
+  --bg: #f5f2ec;
   --accent: #7fb3d5;
   --accent-soft: #dcebf5;
   --gold: #c9a227;
   --terracotta: #c0634a;
-  --text-muted: #4a5a70;
+
+  /* cards */
+  --card-bg: #b9d7ea;
+  --shadow: 0 2px 8px rgba(27, 42, 65, 0.12);
+  --radius: 8px;
+
+  /* fonts */
+  --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, Menlo, Consolas, monospace;
+
+  /* spacing */
   --space-xs: 0.5rem;
   --space-s: 1rem;
   --space-m: 1.5rem;
@@ -107,19 +119,6 @@ header {
   fill: var(--gold);
 }
 
-/* Desktop layout */
-@media (min-width: 48rem) {
-  header {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: end;
-    gap: var(--space-m);
-  }
-  .walks {
-    align-self: center;
-  }
-}
-
 #introduction {
   margin-top: var(--space-s);
   max-width: 60ch;
@@ -138,10 +137,8 @@ header {
   color: var(--accent-text);
   font-size: 2rem;
   text-decoration: none;
-}
-
-#header-profile-links a:hover {
-  color: var(--text);
+  display: inline-block;
+  transition: transform 0.2s;
 }
 
 #header-profile-links .icon-button {
@@ -158,4 +155,103 @@ header {
 #header-profile-links .icon-button:hover {
   color: white;
   background-color: var(--text);
+}
+
+main {
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: var(--space-m);
+}
+
+section {
+  border-top: 1px solid var(--accent);
+  padding-top: var(--space-s);
+  padding-bottom: var(--space-l);
+}
+
+.section-title {
+  font-size: 1.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--text-muted);
+  margin-bottom: var(--space-m);
+}
+
+.section-title::after {
+  content: "/";
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-m);
+}
+
+.card {
+  background-color: var(--card-bg);
+  padding: var(--space-m);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.project-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-s);
+}
+
+.project-title {
+  font-size: 1.25rem;
+}
+
+.github {
+  color: var(--text);
+  font-size: 1.5rem;
+  display: inline-block;
+  transition: transform 0.2s;
+}
+
+.github:hover {
+  color: var(--accent-text);
+}
+
+/* Shared hover: every icon link grows slightly */
+.github:hover,
+#header-profile-links a:hover {
+  transform: scale(1.15);
+}
+
+.project-description {
+  margin-top: var(--space-s);
+}
+
+.project-skills-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-top: var(--space-s);
+}
+
+.project-skills-list li {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  background-color: rgba(255, 255, 255, 0.6);
+  padding: 0.2em 0.6em;
+  border-radius: 4px;
+}
+
+/* Desktop layout */
+@media (min-width: 48rem) {
+  header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+    gap: var(--space-m);
+  }
+  .walks {
+    align-self: center;
+  }
 }
