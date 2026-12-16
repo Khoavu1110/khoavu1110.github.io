@@ -1,6 +1,5 @@
-const SVG_NS = "http://www.w3.org/2000/svg"; // needed to create SVG elements
 const WIDTH = 600; // matches the viewBox width
-const PAD = 12; // keeps the first and last dots from being cut off at the edges
+const PAD = 12; // keep the line ends away from the edges
 
 function xFor(i, steps) {
   return PAD + i * ((WIDTH - 2 * PAD) / (steps - 1));
@@ -50,7 +49,7 @@ function lossPoints(bottom, top, steps) {
   let points = [];
   let value = 0;
   for (let i = 0; i < steps; i++) {
-    value = 0.1 + 0.85 * Math.exp(-i / 3);
+    value = 0.02 + 0.93 * Math.exp(-i / 3);
     if (value < 0) {
       value = 0;
     }
@@ -63,27 +62,21 @@ function lossPoints(bottom, top, steps) {
   return points;
 }
 
-// Draw the line through the points, then put a dot on each point.
-function drawLine(path, points, dotClass) {
+function drawLine(path, points) {
   let d = "M" + points[0].x + "," + points[0].y;
-  for (let i = 1; i < points.length; i++) {
-    d = d + " L" + points[i].x + "," + points[i].y;
+  for (let i = 1; i < points.length - 1; i++) {
+    let midX = (points[i].x + points[i + 1].x) / 2;
+    let midY = (points[i].y + points[i + 1].y) / 2;
+    d = d + " Q" + points[i].x + "," + points[i].y + " " + midX + "," + midY;
   }
-  path.setAttribute("d", d);
 
-  let svg = path.ownerSVGElement; // the <svg> this path is inside
-  points.forEach((point) => {
-    let dot = document.createElementNS(SVG_NS, "circle");
-    dot.setAttribute("cx", point.x);
-    dot.setAttribute("cy", point.y);
-    dot.setAttribute("r", 6);
-    dot.setAttribute("class", dotClass);
-    svg.appendChild(dot);
-  });
+  let last = points[points.length - 1];
+  d = d + " L" + last.x + "," + last.y;
+  path.setAttribute("d", d);
 }
 
 const walks = document.querySelectorAll(".walk");
 
-drawLine(walks[0], timeSeriesPoints(285, 15, 16), "dot-1");
-drawLine(walks[1], seasonalPoints(285, 15, 16), "dot-2");
-drawLine(walks[2], lossPoints(285, 15, 16), "dot-3");
+drawLine(walks[0], timeSeriesPoints(285, 15, 16));
+drawLine(walks[1], seasonalPoints(285, 15, 16));
+drawLine(walks[2], lossPoints(285, 15, 16));
