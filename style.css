@@ -302,11 +302,11 @@ section {
 }
 
 #education {
-  background-color: var(--card-color-yellow);
+  background-color: #f9d77e;
 }
 
 #experience {
-  background-color: var(--card-color-lavender);
+  background-color: #ffe9b3;
 }
 
 .card-date {
