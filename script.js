@@ -6,7 +6,7 @@ function xFor(i, steps) {
   return PAD + i * ((WIDTH - 2 * PAD) / (steps - 1));
 }
 
-const timeSeriesPoints = [
+const timeSeriesBumps = [
   0, 0.1, -0.08, 0.05, -0.12, 0.09, 0.02, -0.06, 0.11, -0.03, 0.07, -0.05, 0.08,
   -0.1, 0.04, -0.02,
 ];
@@ -16,7 +16,7 @@ function timeSeriesPoints(bottom, top, steps) {
   let value = 0.2;
   for (let i = 0; i < steps; i++) {
     if (i > 0) {
-      value = value + 0.045 + timeSeriesPoints[i];
+      value = value + 0.045 + timeSeriesBumps[i];
       if (value < 0) {
         value = 0;
       }
